@@ -1,0 +1,33 @@
+name: CICD-Pipline
+
+on: 
+    workflow_dispatch: 
+
+jobs:
+    Code:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Code
+              run: echo "run the code"
+    build:
+        needs: [Code]
+        runs-on: ubuntu-latest
+        steps:
+            - name: build code
+              run: echo "the code is build"
+
+    test:
+        needs: [build]
+        runs-on: ubuntu-latest
+        steps:
+            - name: test code
+              run: echo "code is tested"
+
+    deploy:
+        needs: [test]
+        runs-on: ubuntu-latest
+        steps:
+            - name: code deploy
+              run: echo "Code is deployed"
+
+    
